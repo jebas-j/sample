@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerConnect AI (PCAI) Web Application Test Report - Web Application Test Report</title>
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #131b2e;
+      --bg-card: rgba(26, 36, 61, 0.7);
+      --bg-card-hover: rgba(33, 46, 77, 0.85);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(99, 102, 241, 0.25);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --color-pass: #10b981;
+      --color-pass-bg: rgba(16, 185, 129, 0.15);
+      --color-pass-border: rgba(16, 185, 129, 0.35);
+      --color-fail: #ef4444;
+      --color-fail-bg: rgba(239, 68, 68, 0.15);
+      --color-fail-border: rgba(239, 68, 68, 0.35);
+      --color-skip: #f59e0b;
+      --color-skip-bg: rgba(245, 158, 11, 0.15);
+      --color-skip-border: rgba(245, 158, 11, 0.35);
+      --color-primary: #6366f1;
+      --color-primary-hover: #4f46e5;
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, #172554 0%, #0b0f19 70%);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      line-height: 1.5;
+      padding: 32px 24px;
+      min-height: 100vh;
+    }
+
+    .report-container {
+      max-width: 1550px;
+      margin: 0 auto;
+    }
+
+    /* Header Section */
+    .header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .header-left h1 {
+      font-size: 26px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .header-left .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-tag {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    }
+
+    /* KPI Cards Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .kpi-card.total::before { background: #64748b; }
+    .kpi-card.passed::before { background: var(--color-pass); }
+    .kpi-card.failed::before { background: var(--color-fail); }
+    .kpi-card.rate::before { background: var(--color-primary); }
+    .kpi-card.status::before { background: var(--color-fail); }
+
+    .kpi-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .kpi-card.passed .kpi-value { color: var(--color-pass); }
+    .kpi-card.failed .kpi-value { color: var(--color-fail); }
+    .kpi-card.rate .kpi-value { color: #818cf8; }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* Controls Bar */
+    .controls-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 7px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 14px 8px 36px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--color-primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    /* Data Table Section */
+    .table-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .report-table th {
+      background: rgba(15, 23, 42, 0.85);
+      padding: 14px 16px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .report-table td {
+      padding: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: top;
+    }
+
+    .table-row:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .col-num {
+      width: 40px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .col-id {
+      width: 140px;
+    }
+
+    .test-id-badge {
+      font-family: monospace;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.12);
+      padding: 4px 9px;
+      border-radius: 6px;
+      display: inline-block;
+      font-size: 12px;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+
+    .col-module {
+      width: 200px;
+    }
+
+    .module-badge {
+      font-weight: 600;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .test-suite-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .col-scenario {
+      min-width: 280px;
+    }
+
+    .scenario-text {
+      color: #e2e8f0;
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .col-url {
+      min-width: 200px;
+      max-width: 260px;
+    }
+
+    .link-btn {
+      color: #38bdf8;
+      text-decoration: none;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      display: inline-block;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .link-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .col-time {
+      width: 110px;
+    }
+
+    .time-badge {
+      font-family: monospace;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .col-status {
+      width: 100px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge.status-pass {
+      background: var(--color-pass-bg);
+      color: var(--color-pass);
+      border: 1px solid var(--color-pass-border);
+    }
+
+    .badge.status-fail {
+      background: var(--color-fail-bg);
+      color: var(--color-fail);
+      border: 1px solid var(--color-fail-border);
+    }
+
+    .badge.status-skip {
+      background: var(--color-skip-bg);
+      color: var(--color-skip);
+      border: 1px solid var(--color-skip-border);
+    }
+
+    .col-error {
+      width: 180px;
+    }
+
+    .error-details {
+      max-width: 260px;
+    }
+
+    .error-summary {
+      cursor: pointer;
+      color: #f87171;
+      font-weight: 600;
+      font-size: 11px;
+      outline: none;
+    }
+
+    .error-pre {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: monospace;
+      margin-top: 6px;
+      max-height: 160px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .text-muted {
+      color: var(--text-dim);
+      font-style: italic;
+    }
+
+    .text-muted-ok {
+      color: var(--text-dim);
+    }
+
+    /* Footer */
+    .report-footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        padding: 0;
+      }
+      .header-actions, .filter-tabs, .search-box {
+        display: none !important;
+      }
+      .kpi-card, .header-card, .table-container {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        background: #fff;
+        color: #000;
+      }
+      .report-table th {
+        background: #f1f5f9;
+        color: #000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="report-container">
+    <!-- Header -->
+    <header class="header-card">
+      <div class="header-left">
+        <h1>📊 PowerConnect AI (PCAI) Web Application Test Report</h1>
+        <div class="meta-bar">
+          <div class="meta-item"><span>🌐 Environment:</span> <span class="meta-tag">Development / Testing</span></div>
+          <div class="meta-item"><span>🔗 Application URL:</span> <span class="meta-tag">https://dev.powerconnect.ai</span></div>
+          <div class="meta-item"><span>⏱️ Duration:</span> <span class="meta-tag">608.5s (10.1m)</span></div>
+          <div class="meta-item"><span>📅 Executed:</span> <span class="meta-tag">27/11/2026, 9:34:02 pm</span></div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="exportToCsv()">📥 Export Excel / CSV</button>
+        <button class="btn" onclick="window.print()">🖨️ Print / PDF</button>
+      </div>
+    </header>
+
+    <!-- KPI Metrics Grid -->
+    <section class="kpi-grid">
+      <div class="kpi-card total">
+        <div class="kpi-title">Total Test Cases</div>
+        <div class="kpi-value">19</div>
+        <div class="kpi-sub">Total scenarios executed</div>
+      </div>
+      <div class="kpi-card passed">
+        <div class="kpi-title">Passed Tests</div>
+        <div class="kpi-value">16</div>
+        <div class="kpi-sub">Verified successfully</div>
+      </div>
+      <div class="kpi-card failed">
+        <div class="kpi-title">Failed Tests</div>
+        <div class="kpi-value">2</div>
+        <div class="kpi-sub">Errors or assertion failures</div>
+      </div>
+      <div class="kpi-card rate">
+        <div class="kpi-title">Pass Rate</div>
+        <div class="kpi-value">84%</div>
+        <div class="kpi-sub">16 of 19 passed</div>
+      </div>
+      <div class="kpi-card status">
+        <div class="kpi-title">Execution Status</div>
+        <div style="margin-top: 6px;">
+          <span class="badge status-fail" style="font-size: 14px; padding: 6px 14px;">
+            FAILED
+          </span>
+        </div>
+        <div class="kpi-sub" style="margin-top: 6px;">Action required on failures</div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls-card">
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterStatus('ALL', this)">All Tests (19)</button>
+        <button class="tab-btn" onclick="filterStatus('PASSED', this)">Passed (16)</button>
+        <button class="tab-btn" onclick="filterStatus('FAILED', this)">Failed (2)</button>
+        <button class="tab-btn" onclick="filterStatus('SKIPPED', this)">Skipped (1)</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by test ID, scenario, module, URL, or status..." oninput="handleSearch()">
+      </div>
+    </section>
+
+    <!-- Data Table -->
+    <main class="table-container">
+      <table class="report-table" id="reportTable">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-id">Test Case ID</th>
+            <th class="col-module">Module</th>
+            <th class="col-scenario">Test Scenario</th>
+            <th class="col-url">Application URL</th>
+            <th class="col-time">Execution Time</th>
+            <th class="col-status">Status</th>
+            <th class="col-error">Error Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">1</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-001</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Should render all essential login page elements correctly</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">34.31s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">2</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-002</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Password field must be masked by default</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">23.02s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">3</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-003</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Toggle password visibility button should toggle between masked and unmasked text</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">21.81s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-fail-row" data-status="FAILED">
+        <td class="col-num">4</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-004</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Email input field should respect max length limit of 50 characters</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">48.81s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-fail">FAILED</span>
+        </td>
+        <td class="col-error">
+          
+            <details class="error-details">
+              <summary class="error-summary">View Error</summary>
+              <pre class="error-pre">Error: expect(locator).toHaveAttribute(expected) failed
+
+Locator: locator(&#039;#email&#039;)
+Expected: &quot;50&quot;
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveAttribute&quot; locator(&#039;#email&#039;) with timeout 5000ms
+  - waiting for locator(&#039;#email&#039;)
+
+
+Stack Trace:
+Error: expect(locator).toHaveAttribute(expected) failed
+
+Locator: locator(&#039;#email&#039;)
+Expected: &quot;50&quot;
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveAttribute&quot; locator(&#039;#email&#039;) with timeout 5000ms
+  - waiting for locator(&#039;#email&#039;)
+
+    at C:\PCAI Testcase\pcai-testcase\tests\login.spec.ts:55:42</pre>
+            </details>
+          
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">5</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-005</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Clicking Forgot Password link should redirect to /forgot page</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">17.18s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">6</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-006</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Submitting empty form should display both email and password required errors</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">38.73s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">7</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-007</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Submitting empty email with password filled should display only email required error</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">34.17s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">8</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-008</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Submitting filled email with empty password should display only password required error</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">29.34s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">9</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-009</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Submitting whitespace-only values should be sanitized and fail required validation</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">32.12s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">10</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-010</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Security Test - SQL Injection should be safely handled without throwing unhandled exceptions</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">57.15s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">11</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-010</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Security Test - SQL Injection Union should be safely handled without throwing unhandled exceptions</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">38.25s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-fail-row" data-status="FAILED">
+        <td class="col-num">12</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-010</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Security Test - XSS Script Tag should be safely handled without throwing unhandled exceptions</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">48.49s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-fail">FAILED</span>
+        </td>
+        <td class="col-error">
+          
+            <details class="error-details">
+              <summary class="error-summary">View Error</summary>
+              <pre class="error-pre">Error: page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to &quot;https://dev.powerconnect.ai/login&quot;, waiting until &quot;domcontentloaded&quot;
+
+
+Stack Trace:
+Error: page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to &quot;https://dev.powerconnect.ai/login&quot;, waiting until &quot;domcontentloaded&quot;
+
+    at LoginPage.goto (C:\PCAI Testcase\pcai-testcase\src\pages\BasePage.ts:17:21)
+    at LoginPage.gotoLoginPage (C:\PCAI Testcase\pcai-testcase\src\pages\LoginPage.ts:57:16)
+    at C:\PCAI Testcase\pcai-testcase\tests\login.spec.ts:8:21</pre>
+            </details>
+          
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">13</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-010</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Security Test - XSS Image onerror should be safely handled without throwing unhandled exceptions</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">36.38s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">14</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-011</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Invalid password for existing email should display authentication error</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">22.69s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">15</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-012</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Non-existent user email should display authentication error</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">27.40s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">16</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-013</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Server error (HTTP 500) during login should fail gracefully and display error message</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">24.15s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">17</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-014</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Submitting form via Enter key inside password input should trigger login</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">25.39s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-pass-row" data-status="PASSED">
+        <td class="col-num">18</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-015</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Successful login should redirect user to dashboard or default accessible module</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">30.21s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-pass">PASSED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+      <tr class="table-row status-skip-row" data-status="SKIPPED">
+        <td class="col-num">19</td>
+        <td class="col-id">
+          <span class="test-id-badge">TC-LOGIN-016</span>
+        </td>
+        <td class="col-module">
+          <span class="module-badge">Login &amp; Authentication</span>
+          <div class="test-suite-sub">login.spec.ts</div>
+        </td>
+        <td class="col-scenario">
+          <div class="scenario-text">Deep link post-login redirect preserves original intended destination [Known Bug - Reported to Team]</div>
+        </td>
+        <td class="col-url">
+          <a href="https://dev.powerconnect.ai/login" target="_blank" rel="noopener noreferrer" class="link-btn" title="Open Application URL">https://dev.powerconnect.ai/login</a>
+        </td>
+        <td class="col-time">
+          <span class="time-badge">0.00s</span>
+        </td>
+        <td class="col-status">
+          <span class="badge status-skip">SKIPPED</span>
+        </td>
+        <td class="col-error">
+          <span class="text-muted-ok">None</span>
+        </td>
+      </tr>
+    
+        </tbody>
+      </table>
+    </main>
+
+    <footer class="report-footer">
+      <p>PowerConnect AI (PCAI) Automated Test Execution Report &bull; Generated automatically post-test execution</p>
+    </footer>
+  </div>
+
+  <script>
+    let currentFilter = 'ALL';
+
+    function filterStatus(status, btnElement) {
+      currentFilter = status;
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      applyFilters();
+    }
+
+    function handleSearch() {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const searchTerm = (document.getElementById('searchInput').value || '').toLowerCase();
+      const rows = document.querySelectorAll('.table-row');
+
+      rows.forEach(row => {
+        const rowStatus = row.getAttribute('data-status');
+        const matchesStatus = (currentFilter === 'ALL') || (rowStatus === currentFilter);
+        const rowText = row.innerText.toLowerCase();
+        const matchesSearch = !searchTerm || rowText.includes(searchTerm);
+
+        if (matchesStatus && matchesSearch) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    function exportToCsv() {
+      const rows = Array.from(document.querySelectorAll('#reportTable tr'));
+      const csvContent = rows.map(row => {
+        const cells = Array.from(row.querySelectorAll('th, td'));
+        return cells.map(cell => {
+          let text = cell.innerText.replace(/\r?\n+/g, ' ').trim();
+          return '"' + text.replace(/"/g, '""') + '"';
+        }).join(',');
+      }).join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', 'test-execution-report.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>

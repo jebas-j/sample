@@ -1,0 +1,36 @@
+{
+  "name": "pcai-testcase",
+  "version": "1.0.0",
+  "description": "Automated Playwright End-to-End Test Suite for PowerConnect AI (PCAI)",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:login": "playwright test tests/login.spec.ts",
+    "test:login:headed": "playwright test tests/login.spec.ts --headed",
+    "test:report": "playwright show-report",
+    "lint": "eslint src/ tests/ --ext .ts",
+    "test:user": "playwright test tests/user-creation.spec.ts",
+    "test:user:headed": "playwright test tests/user-creation.spec.ts --headed",
+    "test:ai": "playwright test tests/ai-assistant.spec.ts",
+    "test:ai:headed": "playwright test tests/ai-assistant.spec.ts --headed",
+    "report:open": "powershell -Command \"Start-Process 'reports/test-execution-report.html'\""
+  },
+  "keywords": [
+    "playwright",
+    "e2e",
+    "testing",
+    "automation",
+    "pcai"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.1",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.7.2"
+  }
+}

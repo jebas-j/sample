@@ -1,0 +1,349 @@
+<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" ss:Size="11" ss:Color="#000000"/>
+  </Style>
+  <Style ss:ID="sHeader">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/>
+   </Borders>
+   <Font ss:FontName="Calibri" ss:Size="11" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#1E293B" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="sPass">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" ss:Size="11" ss:Color="#065F46" ss:Bold="1"/>
+   <Interior ss:Color="#D1FAE5" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="sFail">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" ss:Size="11" ss:Color="#991B1B" ss:Bold="1"/>
+   <Interior ss:Color="#FEE2E2" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="sSkip">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" ss:Size="11" ss:Color="#92400E" ss:Bold="1"/>
+   <Interior ss:Color="#FEF3C7" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Execution Summary">
+  <Table ss:DefaultColumnWidth="120">
+   <Column ss:Width="160"/>
+   <Column ss:Width="300"/>
+   <Row>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Metric</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Value</Data></Cell>
+   </Row>
+   <Row><Cell><Data ss:Type="String">Title</Data></Cell><Cell><Data ss:Type="String">PowerConnect AI (PCAI) Web Application Test Report</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Environment</Data></Cell><Cell><Data ss:Type="String">Development / Testing</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Application Base URL</Data></Cell><Cell><Data ss:Type="String">https://dev.powerconnect.ai</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Total Tests Executed</Data></Cell><Cell><Data ss:Type="Number">19</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Passed Tests</Data></Cell><Cell><Data ss:Type="Number">16</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Failed Tests</Data></Cell><Cell><Data ss:Type="Number">2</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Skipped Tests</Data></Cell><Cell><Data ss:Type="Number">1</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Overall Status</Data></Cell><Cell ss:StyleID="sFail"><Data ss:Type="String">FAILED</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Total Duration</Data></Cell><Cell><Data ss:Type="String">608.5s (10.1m)</Data></Cell></Row>
+   <Row><Cell><Data ss:Type="String">Report Timestamp</Data></Cell><Cell><Data ss:Type="String">27/11/2026, 9:34:02 pm</Data></Cell></Row>
+  </Table>
+ </Worksheet>
+ <Worksheet ss:Name="Test Results Details">
+  <Table ss:DefaultColumnWidth="120">
+   <Column ss:Width="40"/>
+   <Column ss:Width="120"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="320"/>
+   <Column ss:Width="240"/>
+   <Column ss:Width="100"/>
+   <Column ss:Width="90"/>
+   <Column ss:Width="260"/>
+   <Column ss:Width="120"/>
+   <Row>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">#</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Test Case ID</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Module</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Test Scenario</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Application URL</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Execution Time</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Status</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Error Details</Data></Cell>
+    <Cell ss:StyleID="sHeader"><Data ss:Type="String">Timestamp</Data></Cell>
+   </Row>
+   
+    <Row>
+      <Cell><Data ss:Type="Number">1</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-001</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Should render all essential login page elements correctly</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">34.31s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:24:35 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">2</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-002</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Password field must be masked by default</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">23.02s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:24:58 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">3</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-003</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Toggle password visibility button should toggle between masked and unmasked text</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">21.81s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:25:20 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">4</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-004</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Email input field should respect max length limit of 50 characters</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">48.81s</Data></Cell>
+      <Cell ss:StyleID="sFail"><Data ss:Type="String">FAILED</Data></Cell>
+      <Cell><Data ss:Type="String">Error: expect(locator).toHaveAttribute(expected) failed
+
+Locator: locator(&#039;#email&#039;)
+Expected: &quot;50&quot;
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveAttribute&quot; locator(&#039;#email&#039;) with timeout 5000ms
+  - waiting for locator(&#039;#email&#039;)
+
+
+Stack Trace:
+Error: expect(locator).toHaveAttribute(expected) failed
+
+Locator: locator(&#039;#email&#039;)
+Expected: &quot;50&quot;
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toHaveAttribute&quot; locator(&#039;#email&#039;) with timeout 5000ms
+  - waiting for locator(&#039;#email&#039;)
+
+    at C:\PCAI Testcase\pcai-testcase\tests\login.spec.ts:55:42</Data></Cell>
+      <Cell><Data ss:Type="String">9:26:09 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">5</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-005</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Clicking Forgot Password link should redirect to /forgot page</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">17.18s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:26:31 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">6</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-006</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Submitting empty form should display both email and password required errors</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">38.73s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:27:10 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">7</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-007</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Submitting empty email with password filled should display only email required error</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">34.17s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:27:44 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">8</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-008</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Submitting filled email with empty password should display only password required error</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">29.34s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:28:13 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">9</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-009</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Submitting whitespace-only values should be sanitized and fail required validation</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">32.12s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:28:46 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">10</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-010</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Security Test - SQL Injection should be safely handled without throwing unhandled exceptions</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">57.15s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:29:43 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">11</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-010</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Security Test - SQL Injection Union should be safely handled without throwing unhandled exceptions</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">38.25s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:30:21 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">12</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-010</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Security Test - XSS Script Tag should be safely handled without throwing unhandled exceptions</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">48.49s</Data></Cell>
+      <Cell ss:StyleID="sFail"><Data ss:Type="String">FAILED</Data></Cell>
+      <Cell><Data ss:Type="String">Error: page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to &quot;https://dev.powerconnect.ai/login&quot;, waiting until &quot;domcontentloaded&quot;
+
+
+Stack Trace:
+Error: page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to &quot;https://dev.powerconnect.ai/login&quot;, waiting until &quot;domcontentloaded&quot;
+
+    at LoginPage.goto (C:\PCAI Testcase\pcai-testcase\src\pages\BasePage.ts:17:21)
+    at LoginPage.gotoLoginPage (C:\PCAI Testcase\pcai-testcase\src\pages\LoginPage.ts:57:16)
+    at C:\PCAI Testcase\pcai-testcase\tests\login.spec.ts:8:21</Data></Cell>
+      <Cell><Data ss:Type="String">9:31:11 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">13</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-010</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Security Test - XSS Image onerror should be safely handled without throwing unhandled exceptions</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">36.38s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:31:51 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">14</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-011</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Invalid password for existing email should display authentication error</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">22.69s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:32:13 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">15</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-012</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Non-existent user email should display authentication error</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">27.40s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:32:41 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">16</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-013</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Server error (HTTP 500) during login should fail gracefully and display error message</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">24.15s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:33:05 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">17</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-014</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Submitting form via Enter key inside password input should trigger login</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">25.39s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:33:31 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">18</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-015</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Successful login should redirect user to dashboard or default accessible module</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">30.21s</Data></Cell>
+      <Cell ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:34:01 pm</Data></Cell>
+    </Row>
+  
+    <Row>
+      <Cell><Data ss:Type="Number">19</Data></Cell>
+      <Cell><Data ss:Type="String">TC-LOGIN-016</Data></Cell>
+      <Cell><Data ss:Type="String">Login &amp; Authentication</Data></Cell>
+      <Cell><Data ss:Type="String">Deep link post-login redirect preserves original intended destination [Known Bug - Reported to Team]</Data></Cell>
+      <Cell><Data ss:Type="String">https://dev.powerconnect.ai/login</Data></Cell>
+      <Cell><Data ss:Type="String">0.00s</Data></Cell>
+      <Cell ss:StyleID="sSkip"><Data ss:Type="String">SKIPPED</Data></Cell>
+      <Cell><Data ss:Type="String">None</Data></Cell>
+      <Cell><Data ss:Type="String">9:34:01 pm</Data></Cell>
+    </Row>
+  
+  </Table>
+ </Worksheet>
+</Workbook>
